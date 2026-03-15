@@ -167,6 +167,10 @@ type configuration struct {
 	// localhost:6060 or not.
 	Pprof bool `yaml:"pprof"`
 
+	// Socks5 is the address of the SOCKS5 proxy server to use for outbound DNS
+	// requests.  If empty, no SOCKS5 proxy will be used.
+	Socks5 string `yaml:"socks5"`
+
 	// Version, if true, prints the program version, and exits.
 	Version bool `yaml:"version"`
 

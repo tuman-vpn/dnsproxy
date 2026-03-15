@@ -83,6 +83,7 @@ func createProxyConfig(
 
 	proxyConf = &proxy.Config{
 		Logger:                   l.With(slogutil.KeyPrefix, proxy.LogPrefix),
+		Socks5:                   conf.Socks5,
 		CacheEnabled:             conf.Cache,
 		CacheSizeBytes:           conf.CacheSizeBytes,
 		CacheMinTTL:              conf.CacheMinTTL,
@@ -180,6 +181,7 @@ func (conf *configuration) initUpstreams(
 		HTTPVersions:       httpVersions,
 		InsecureSkipVerify: conf.Insecure,
 		Timeout:            timeout,
+		SOCKS5Addr:         conf.Socks5,
 	}
 	boot, err := initBootstrap(ctx, l, conf.BootstrapDNS, bootOpts)
 	if err != nil {
@@ -192,6 +194,7 @@ func (conf *configuration) initUpstreams(
 		InsecureSkipVerify: conf.Insecure,
 		Bootstrap:          boot,
 		Timeout:            timeout,
+		SOCKS5Addr:         conf.Socks5,
 	}
 	upstreams := loadServersList(conf.Upstreams)
 
@@ -205,6 +208,7 @@ func (conf *configuration) initUpstreams(
 		HTTPVersions: httpVersions,
 		Bootstrap:    boot,
 		Timeout:      min(defaultLocalTimeout, timeout),
+		SOCKS5Addr:   conf.Socks5,
 	}
 	privateUpstreams := loadServersList(conf.PrivateRDNSUpstreams)
 

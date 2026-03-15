@@ -37,6 +37,11 @@ type Config struct {
 	// [slog.Default] with [LogPrefix] is used.
 	Logger *slog.Logger
 
+	// Socks5 is the address of the SOCKS5 proxy server to use for outbound DNS
+	// requests.  If empty, no SOCKS5 proxy will be used.
+	// Format: "host:port" or "socks5://[user:pass@]host:port"
+	Socks5 string `yaml:"socks5"`
+
 	// TrustedProxies is the trusted list of CIDR networks to detect proxy
 	// servers addresses from where the DoH requests should be handled.  The
 	// value of nil makes Proxy not trust any address.
